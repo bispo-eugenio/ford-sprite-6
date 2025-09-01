@@ -1,7 +1,3 @@
-
-
-//carousel
-
 //Array storage class
 let carouselArr = [];
 
@@ -25,7 +21,7 @@ class Carousel {
             if(arr.length > 0){
                 Carousel._size = arr.length;
                 Carousel.Next(arr, Carousel._sequence, Carousel._size); //start
-                Carousel._interval = setInterval(function(){ Carousel.Next(arr, Carousel._sequence, Carousel._size); },5000);
+                Carousel._interval = setInterval(function(){ Carousel.Next(arr, Carousel._sequence, Carousel._size); },2000);
             }
             
         } else {
@@ -34,16 +30,31 @@ class Carousel {
     }
 
     static Next(arr, sequece, length){
+
         const elementId = document.getElementById("carousel");
+        const elementIDTitle = document.getElementById("carousel-title")
+
+        const anchor = document.createElement("a");
         const img = document.createElement("img");
-        const imgCollection = document.getElementsByTagName("img")
-        console.log(sequece)
-        console.log(imgCollection.length)
-        if(imgCollection.length >= 1)
-            imgCollection[0].remove()
-        img.src = arr[sequece].image
+
+        anchor.classList = "carousel-title__link"
+        img.classList = "carousel-title__image"
+
+        const anchorCollection = document.getElementsByClassName("carousel-title__link");
+        const imgCollection = document.getElementsByClassName("carousel-title__image");
+
+        if(imgCollection.length >= 1) imgCollection[0].remove()
+        if(anchorCollection.length >= 1) anchorCollection[0].remove()
+
+        img.src = arr[sequece].image;
+        anchor.textContent = arr[sequece].title
+        anchor.href = arr[sequece].url
+        
         elementId.appendChild(img)
+        elementIDTitle.appendChild(anchor)
+
         Carousel._sequence += 1;
+
         if (sequece === (length - 1))
             Carousel._sequence = 0
         } 
